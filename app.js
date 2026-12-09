@@ -1,8 +1,8 @@
-import { firebaseConfig } from './config.js?v=8';
-import * as L from './logic.js?v=8';
-import { CARPETAS, USOS } from './archivos.js?v=8';
-import { abrirVisor, abrirLectura } from './visor.js?v=8';
-import { leerPasaje, urlBusqueda } from './biblia.js?v=8';
+import { firebaseConfig } from './config.js?v=9';
+import * as L from './logic.js?v=9';
+import { CARPETAS, USOS } from './archivos.js?v=9';
+import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=9';
+import { leerPasaje, urlBusqueda } from './biblia.js?v=9';
 
 const $app = document.getElementById('app');
 const $aviso = document.getElementById('aviso');
@@ -172,6 +172,7 @@ const ICONOS = {
   ranking: '<path d="M6 20v-8M12 20V4M18 20v-12"/>',
   planilla: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
   archivos: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  musica: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   props: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
   ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
 };
@@ -425,10 +426,10 @@ function vistaArchivos() {
   if (!carpeta) {
     return `<h1 class="titulo-vista">Archivos</h1>
       <p class="explica">Material del viaje: canciones, guiones y todo lo que vayamos sumando.</p>
-      <ul class="carpetas">${CARPETAS.map((c) => `<li><button data-accion="carpeta" data-id="${c.id}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${ICONOS.archivos}</svg>
+      <ul class="carpetas">${CARPETAS.map((c) => `<li><button data-accion="${c.playlist ? 'playlist' : 'carpeta'}" data-id="${c.id}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${ICONOS[c.icono] || ICONOS.archivos}</svg>
         <span class="carpeta-nombre">${esc(c.nombre)}</span>
-        <span class="carpeta-cant">${plural(c.archivos.length, 'archivo', 'archivos')}</span>
+        <span class="carpeta-cant">${c.playlist ? 'YouTube' : plural(c.archivos.length, 'archivo', 'archivos')}</span>
         <span aria-hidden="true">›</span></button></li>`).join('')}</ul>`;
   }
   return `<button class="link volver" data-accion="carpeta" data-id="">‹ Archivos</button>
@@ -640,6 +641,10 @@ const acciones = {
     const a = CARPETAS.find((c) => c.id === d.c)?.archivos[Number(d.i)];
     if (a) abrirVisor(a);
   },
+  playlist(d) {
+    const c = CARPETAS.find((x) => x.id === d.id);
+    if (c?.playlist) abrirPlaylist(c);
+  },
   leer(d) { abrirLectura(S.cfg.pasajes?.[d.fecha]); },
   'prop-uso'(d) { S.propUso = d.v; render(); },
   'prop-estado'(d) { S.propEstado = d.v; render(); },
@@ -748,10 +753,10 @@ setTimeout(() => {
 
 try {
   if (modoPrueba) {
-    const { crearStoreLocal } = await import('./store-local.js?v=8');
+    const { crearStoreLocal } = await import('./store-local.js?v=9');
     store = crearStoreLocal(ahora);
   } else {
-    const { crearStoreFirebase } = await import('./store-firebase.js?v=8');
+    const { crearStoreFirebase } = await import('./store-firebase.js?v=9');
     store = await crearStoreFirebase(firebaseConfig);
   }
   const alFallar = (e) => { S.error = explicar(e); render(); };

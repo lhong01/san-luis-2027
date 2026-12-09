@@ -1,6 +1,8 @@
 // Carpetas y archivos de la sección "Archivos".
 // Para sumar algo: copiar el archivo dentro de archivos/<carpeta>/ y agregar una línea acá.
 // tipo: 'pdf' | 'imagen' | 'audio' | 'video' | 'link'
+// Una carpeta con `playlist` (el id que va después de "list=" en el link de YouTube) no lleva
+// archivos: al tocarla se abre el reproductor de esa playlist. `icono`: 'musica' o sin poner (carpeta).
 
 export const CARPETAS = [
   {
@@ -9,6 +11,13 @@ export const CARPETAS = [
     archivos: [
       { nombre: 'Cancionero · Compilado FULL', tipo: 'pdf', ruta: 'archivos/musica/cancionero-compilado-full.pdf', detalle: '31 páginas' },
     ],
+  },
+  {
+    id: 'playlist',
+    nombre: 'PLAYLIST CANCIONERO SAN LUIS 27',
+    icono: 'musica',
+    playlist: 'PLXLSDWGvnOIQ',
+    archivos: [],
   },
   {
     id: 'silla',

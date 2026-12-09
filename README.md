@@ -10,12 +10,14 @@ Es una página estática (sin build): HTML, CSS y JavaScript. Los datos viven en
 2. **Hoy:** toca "Oré 10 minutos" y "Hice el QT". Si se olvidó un día, lo marca en la lista de la semana.
 3. **Miércoles de ensayo:** toca "Fichar llegada" al llegar. La hora la pone el servidor.
 4. **Ranking** y **Planilla** muestran cómo va todo el grupo. Desde la Planilla, tocando un nombre, se puede marcar a otra persona.
-5. **Archivos:** carpetas con material del viaje (cancionero, guiones). Los PDF y las imágenes se ven dentro de la página.
+5. **Archivos:** carpetas con material del viaje (cancionero, guiones). Los PDF y las imágenes se ven dentro de la página. La carpeta con nota musical es una playlist de YouTube: reproductor arriba y la lista de canciones abajo, para elegir cuál escuchar.
 6. **Props:** lista de lo que hace falta para las obras y actividades. Cualquiera puede agregar, editar, eliminar o marcar como listo, y filtrar por obra o actividad.
 
 ## Sumar archivos
 
 Copiar el archivo en `archivos/<carpeta>/` y agregarlo a la lista de `archivos.js` (ahí también están las obras y actividades que sirven de filtro en Props). Después, commit y push. El repositorio es público: cualquiera con el link puede ver lo que se suba.
+
+**Playlist de YouTube:** una carpeta con `playlist: '<id>'` (lo que va después de `list=` en el link) y `icono: 'musica'`, sin archivos. La lista de canciones se lee de YouTube cada vez que se abre, así que si se suman canciones a la playlist, aparecen solas sin tocar nada. Solo suena con esa pantalla abierta: YouTube corta el sonido si se sale de la app o se bloquea el celular (escuchar en segundo plano es de YouTube Premium). Los videos de la playlist tienen que permitir que se los inserte en otras páginas; si alguno no lo permite, en la app aparece un error para ese video.
 
 ## Publicar cambios de código
 
@@ -74,7 +76,7 @@ Abrir `http://localhost:8000`. En modo prueba se puede simular la hora: `http://
 | `store-firebase.js` | Lectura y escritura en Firestore, en vivo |
 | `store-local.js` | Modo prueba |
 | `archivos.js` | Lista de carpetas y archivos, y de obras y actividades (filtros de Props) |
-| `visor.js` | Lector de PDF, imágenes, audio y video |
+| `visor.js` | Lector de PDF, imágenes, audio y video, y reproductor de la playlist de YouTube |
 | `archivos/` | Los archivos en sí |
 | `config.js` | Datos públicos del proyecto de Firebase |
 | `firestore.rules` | Reglas de seguridad de Firestore |
