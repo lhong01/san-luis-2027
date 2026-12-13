@@ -686,3 +686,60 @@ body.con-visor { overflow: hidden; }
 .prop-enc { font-size: .82rem; color: var(--muted); }
 .prop-enc b { color: var(--text); }
 .prop-enc.falta { font-weight: 600; color: var(--warn); }
+
+/* ---------- Mural de oración ---------- */
+.segmentos.dos { grid-template-columns: repeat(2, 1fr); }
+.segmentos button[aria-checked="true"] { background: var(--primary); color: var(--primary-ink); }
+.form-mural { display: grid; gap: 10px; }
+.form-mural label { display: grid; gap: 4px; font-size: .8rem; color: var(--muted); }
+.form-mural textarea { resize: vertical; line-height: 1.4; color: var(--text); }
+.form-mural .contador { margin: -6px 0 0; text-align: right; font-size: .75rem; color: var(--muted); }
+.form-mural .etiqueta { margin: 2px 0 -4px; font-size: .8rem; color: var(--muted); }
+.form-mural .nota { margin: 0; }
+.form-mural .fila { flex-wrap: wrap; margin-top: 4px; }
+.mural { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.motivo {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.motivo-texto { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.motivo-meta { margin: 0; font-size: .8rem; color: var(--muted); }
+.motivo-meta b { color: var(--text); }
+.motivo-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.orar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 6px 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.orar-n {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+.orar[aria-pressed="true"] { background: var(--accent); color: var(--primary-ink); }
+.orar[aria-pressed="true"] .orar-n { background: rgba(255, 255, 255, .25); }
+.adm-mural { display: grid; gap: 10px; margin: 12px 0; padding: 0; list-style: none; }
+.adm-mural li { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.adm-mural li.vencido { opacity: .55; }
+.adm-mural li div { min-width: 0; }
+.adm-mural-texto { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: .9rem; }
+.adm-mural small { display: block; margin-top: 2px; font-size: .75rem; color: var(--muted); }
+.adm-mural .link { flex-shrink: 0; padding: 0; }

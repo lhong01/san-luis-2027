@@ -33,6 +33,33 @@ service cloud.firestore {
         && request.resource.data.usos.size() <= 20;
     }
 
+    // Mural de oración (ver mural-firebase.js). Si es anónimo, no hay campo `autor`.
+    // Al crear: texto de 1 a 500 caracteres, duración de 1, 3 o 7 días, hora del servidor,
+    // nadie orando todavía y, si hay autor, que sea un participante del tracker.
+    // Al actualizar: solo cambia `oran`, de a una persona por vez (suma o se saca).
+    match /mural/{id} {
+      allow read, delete: if desdeLaPagina();
+      allow create: if desdeLaPagina()
+        && request.resource.data.keys().hasAll(['texto', 'dias', 'creado', 'oran'])
+        && request.resource.data.keys().hasOnly(['texto', 'dias', 'creado', 'oran', 'autor'])
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() > 0
+        && request.resource.data.texto.size() <= 500
+        && request.resource.data.dias in [1, 3, 7]
+        && request.resource.data.creado == request.time
+        && request.resource.data.oran is map
+        && request.resource.data.oran.size() == 0
+        && (!('autor' in request.resource.data)
+          || (request.resource.data.autor is string
+            && exists(/databases/$(database)/documents/personas/$(request.resource.data.autor))));
+      allow update: if desdeLaPagina()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['oran'])
+        && request.resource.data.oran is map
+        && request.resource.data.oran.diff(resource.data.oran).affectedKeys().size() == 1
+        && request.resource.data.oran.values().hasOnly([true])
+        && request.resource.data.oran.size() <= 200;
+    }
+
     match /personas/{id} {
       allow read: if desdeLaPagina();
       allow create, update: if desdeLaPagina()

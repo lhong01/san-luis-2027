@@ -1,7 +1,7 @@
 // Modo prueba: mientras config.js no tenga los datos de Firebase, todo se guarda
 // solo en este navegador, con participantes ficticios. Sirve para ver y probar la página.
 
-import { CONFIG_DEFAULT, fechaART, rango, sumarDias } from './logic.js?v=13';
+import { CONFIG_DEFAULT, fechaART, rango, sumarDias } from './logic.js?v=14';
 
 const KEY = 'tracker-sanluis-demo-v1';
 const NOMBRES = ['Ana Prueba', 'Bruno Prueba', 'Carla Prueba', 'Diego Prueba', 'Eva Prueba', 'Franco Prueba'];
@@ -11,7 +11,10 @@ export function crearStoreLocal(ahora) {
   const subsP = new Set();
   const subsC = new Set();
   const subsR = new Set();
+  const subsM = new Set();
   data.props = data.props || {};
+  data.mural = data.mural || {};
+  const listaMural = () => Object.entries(data.mural || {}).map(([id, m]) => ({ id, ...structuredClone(m), autor: m.autor || null, oran: Object.keys(m.oran || {}) }));
   const listaProps = () => Object.entries(data.props).map(([id, p]) => ({ encargado: '', id, ...structuredClone(p) }));
 
   const lista = () => Object.entries(data.personas).map(([id, p]) => ({ id, ...structuredClone(p) }));
@@ -21,6 +24,7 @@ export function crearStoreLocal(ahora) {
     subsP.forEach((cb) => cb(ps));
     subsC.forEach((cb) => cb(cfg));
     subsR.forEach((cb) => cb(listaProps()));
+    subsM.forEach((cb) => cb(listaMural()));
   };
   const guardar = () => {
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* sin almacenamiento */ }
@@ -80,6 +84,23 @@ export function crearStoreLocal(ahora) {
     async actualizarProp(id, cambios) { Object.assign(data.props[id], cambios); guardar(); },
     async borrarProp(id) { delete data.props[id]; guardar(); },
 
+    // Mural de oración: mismo modelo que mural-firebase.js, con la hora del reloj simulado.
+    onMural(cb) { subsM.add(cb); queueMicrotask(() => cb(listaMural())); return () => subsM.delete(cb); },
+    publicarMotivo({ texto, dias, autor }) {
+      const id = 'm' + Math.random().toString(36).slice(2, 9);
+      data.mural = data.mural || {};
+      data.mural[id] = { texto, dias, creado: ahora(), oran: {}, ...(autor ? { autor } : {}) };
+      guardar();
+      return { id, listo: Promise.resolve() };
+    },
+    async orar(id, persona, valor) {
+      const m = data.mural?.[id];
+      if (!m) return;
+      if (valor) m.oran[persona] = true; else delete m.oran[persona];
+      guardar();
+    },
+    async borrarMotivo(id) { if (data.mural) delete data.mural[id]; guardar(); },
+
     async guardarPasajes(mapa) {
       data.config.pasajes = data.config.pasajes || {};
       for (const [f, texto] of Object.entries(mapa)) {
@@ -135,7 +156,7 @@ function semilla(ahoraMs) {
     demo2: { nombre: 'Tela negra', cantidad: '3', nota: 'Se usa de fondo', encargado: 'demo1', usos: ['Puerta', 'Carga pesada'], listo: false },
     demo3: { nombre: 'Globos largos', cantidad: '200', nota: '', encargado: 'demo0', usos: ['Globos y pintura de caras'], listo: false },
   };
-  return { config, personas, props };
+  return { config, personas, props, mural: {} };
 }
 
 function azar(a, b, c) {

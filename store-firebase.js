@@ -4,10 +4,12 @@
 //   config/general   { inicio, horaLimite, aperturaFichaje, ensayos: [fechas], pasajes: { fecha: "Oseas 6:1-11" } }
 //   props/{id}       { nombre, cantidad, nota, encargado: id de persona, usos: [obras o actividades], listo }
 //   personas/{id}    { nombre, activo, desde, oracion: { fecha: true }, qt: { fecha: true }, llegadas: { fecha: Timestamp } }
+//   mural/{id}       ver mural-firebase.js
 //
 // La hora de llegada la pone el servidor (serverTimestamp), no el reloj del celular.
 
-import { CONFIG_DEFAULT } from './logic.js?v=13';
+import { CONFIG_DEFAULT } from './logic.js?v=14';
+import { crearMuralFirebase } from './mural-firebase.js?v=14';
 
 const V = '10.14.1';
 const URL = (m) => `https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`;
@@ -43,6 +45,7 @@ export async function crearStoreFirebase(config) {
 
   return {
     modo: 'firebase',
+    ...crearMuralFirebase(F, db),
 
     onPersonas(cb, onError) {
       return F.onSnapshot(personasCol,

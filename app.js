@@ -1,8 +1,9 @@
-import { firebaseConfig } from './config.js?v=13';
-import * as L from './logic.js?v=13';
-import { CARPETAS, USOS } from './archivos.js?v=13';
-import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=13';
-import { leerPasaje, urlBusqueda } from './biblia.js?v=13';
+import { firebaseConfig } from './config.js?v=14';
+import * as L from './logic.js?v=14';
+import { CARPETAS, USOS } from './archivos.js?v=14';
+import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=14';
+import { leerPasaje, urlBusqueda } from './biblia.js?v=14';
+import { iniciarMural, vistaMural, cardAjustesMural, accionesMural, alEscribirMural } from './mural.js?v=14';
 
 const $app = document.getElementById('app');
 const $aviso = document.getElementById('aviso');
@@ -145,6 +146,7 @@ function pagina() {
   else if (S.vista === 'planilla') cuerpo = vistaPlanilla();
   else if (S.vista === 'archivos') cuerpo = vistaArchivos();
   else if (S.vista === 'props') cuerpo = vistaProps();
+  else if (S.vista === 'mural') cuerpo = vistaMural();
   else cuerpo = vistaHoy();
 
   const conTabs = !sinIdentidad || S.admin;
@@ -174,11 +176,12 @@ const ICONOS = {
   archivos: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   musica: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   props: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+  mural: '<path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5A8.4 8.4 0 1 1 21 11.5z"/><path d="M12 14.6s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/>',
   ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
 };
 
 function tabs() {
-  const lista = [['hoy', 'Hoy'], ['ranking', 'Ranking'], ['planilla', 'Planilla'], ['archivos', 'Archivos'], ['props', 'Props']];
+  const lista = [['hoy', 'Hoy'], ['mural', 'Mural'], ['ranking', 'Ranking'], ['planilla', 'Planilla'], ['archivos', 'Archivos'], ['props', 'Props']];
   if (S.admin) lista.push(['ajustes', 'Ajustes']);
   return `<nav class="tabs" aria-label="Secciones">${lista.map(([v, txt]) => `
     <button data-accion="vista" data-v="${v}" class="${S.vista === v ? 'activa' : ''}" ${S.vista === v ? 'aria-current="page"' : ''}>
@@ -575,6 +578,8 @@ function vistaAjustes() {
     </div>
   </section>
 
+  ${cardAjustesMural()}
+
   <button class="link" data-accion="salir-ajustes">Ocultar Ajustes en este celular</button>`;
 }
 
@@ -692,6 +697,7 @@ const acciones = {
   'salir-ajustes'() { ls.set('tracker-admin', null); S.admin = false; S.vista = 'hoy'; render(); },
   'reiniciar-demo'() { store.reiniciar?.(); },
   recargar() { location.reload(); },
+  ...accionesMural,
 };
 
 $app.addEventListener('click', (ev) => {
@@ -702,6 +708,7 @@ $app.addEventListener('click', (ev) => {
 
 $app.addEventListener('input', (ev) => {
   const el = ev.target;
+  if (alEscribirMural(el)) return;
   if (el.closest('form[data-form="pasajes"]') && el.name) S.borradorQT[el.name] = el.value;
   if (el.id === 'nuevos') S.borradorNuevos = el.value;
   if (el.dataset.pf && S.propForm) S.propForm[el.dataset.pf] = el.value;
@@ -756,10 +763,10 @@ setTimeout(() => {
 
 try {
   if (modoPrueba) {
-    const { crearStoreLocal } = await import('./store-local.js?v=13');
+    const { crearStoreLocal } = await import('./store-local.js?v=14');
     store = crearStoreLocal(ahora);
   } else {
-    const { crearStoreFirebase } = await import('./store-firebase.js?v=13');
+    const { crearStoreFirebase } = await import('./store-firebase.js?v=14');
     store = await crearStoreFirebase(firebaseConfig);
   }
   const alFallar = (e) => { S.error = explicar(e); render(); };
@@ -769,6 +776,12 @@ try {
     S.propsError = String(e?.code || '').includes('permission-denied')
       ? 'Falta publicar las reglas nuevas de Firestore para esta sección.' : explicar(e);
     render();
+  });
+  iniciarMural({
+    store, esc, ahora, render, avisar, ejecutar, confirmarDosVeces,
+    yo: () => S.yo,
+    nombreDe: (id) => persona(id)?.nombre || '',
+    confirmando: () => S.confirmar,
   });
 } catch (e) {
   S.error = explicar(e);
