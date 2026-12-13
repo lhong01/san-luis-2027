@@ -27,6 +27,13 @@ export const CARPETAS = [
     ],
   },
   {
+    id: 'carga-pesada',
+    nombre: 'CARGA PESADA - Obra de Teatro',
+    archivos: [
+      { nombre: 'Video Carga pesada · San Luis 2026', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=gEngBmrNwZI', detalle: 'YouTube · 12:49 min' },
+    ],
+  },
+  {
     id: 'puerta',
     nombre: 'PUERTA - Obra de Teatro',
     archivos: [

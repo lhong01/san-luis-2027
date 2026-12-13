@@ -1,8 +1,8 @@
-import { firebaseConfig } from './config.js?v=9';
-import * as L from './logic.js?v=9';
-import { CARPETAS, USOS } from './archivos.js?v=9';
-import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=9';
-import { leerPasaje, urlBusqueda } from './biblia.js?v=9';
+import { firebaseConfig } from './config.js?v=10';
+import * as L from './logic.js?v=10';
+import { CARPETAS, USOS } from './archivos.js?v=10';
+import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=10';
+import { leerPasaje, urlBusqueda } from './biblia.js?v=10';
 
 const $app = document.getElementById('app');
 const $aviso = document.getElementById('aviso');
@@ -753,10 +753,10 @@ setTimeout(() => {
 
 try {
   if (modoPrueba) {
-    const { crearStoreLocal } = await import('./store-local.js?v=9');
+    const { crearStoreLocal } = await import('./store-local.js?v=10');
     store = crearStoreLocal(ahora);
   } else {
-    const { crearStoreFirebase } = await import('./store-firebase.js?v=9');
+    const { crearStoreFirebase } = await import('./store-firebase.js?v=10');
     store = await crearStoreFirebase(firebaseConfig);
   }
   const alFallar = (e) => { S.error = explicar(e); render(); };
