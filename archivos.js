@@ -66,7 +66,7 @@ export const CARPETAS = [
     ],
     // Se muestra debajo de los archivos: [personaje, quién lo hace].
     reparto: [
-      ['Chica', 'Ele'], ['Jesús', 'Fede'], ['Diablo', 'Maxi'], ['Dinero', 'Denis'],
+      ['Chica', 'Ele'], ['Jesús', 'Fede Lee'], ['Diablo', 'Maxi'], ['Dinero', 'Denis'],
       ['Fiesta', 'Julian'], ['Moda', 'Cami Park'], ['Suicidio', 'Lucio'],
     ],
     nota: 'Ver la vestimenta de cada uno y prepararla.',
