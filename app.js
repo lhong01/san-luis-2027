@@ -1,8 +1,8 @@
-import { firebaseConfig } from './config.js?v=11';
-import * as L from './logic.js?v=11';
-import { CARPETAS, USOS } from './archivos.js?v=11';
-import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=11';
-import { leerPasaje, urlBusqueda } from './biblia.js?v=11';
+import { firebaseConfig } from './config.js?v=12';
+import * as L from './logic.js?v=12';
+import { CARPETAS, USOS } from './archivos.js?v=12';
+import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=12';
+import { leerPasaje, urlBusqueda } from './biblia.js?v=12';
 
 const $app = document.getElementById('app');
 const $aviso = document.getElementById('aviso');
@@ -440,7 +440,10 @@ function vistaArchivos() {
       return a.tipo === 'link'
         ? `<li><a href="${esc(a.ruta)}" target="_blank" rel="noopener">${interior}</a></li>`
         : `<li><button data-accion="abrir-archivo" data-c="${carpeta.id}" data-i="${i}">${interior}</button></li>`;
-    }).join('') || '<li class="vacio">Todavía no hay archivos en esta carpeta.</li>'}</ul>`;
+    }).join('') || '<li class="vacio">Todavía no hay archivos en esta carpeta.</li>'}</ul>
+    ${carpeta.reparto?.length ? `<section class="card reparto"><h2>Reparto</h2>
+      <dl>${carpeta.reparto.map(([personaje, quien]) => `<dt>${esc(personaje)}</dt><dd>${esc(quien)}</dd>`).join('')}</dl>
+      ${carpeta.nota ? `<p class="nota">${esc(carpeta.nota)}</p>` : ''}</section>` : ''}`;
 }
 
 // ---------- Vista: Props ----------
@@ -753,10 +756,10 @@ setTimeout(() => {
 
 try {
   if (modoPrueba) {
-    const { crearStoreLocal } = await import('./store-local.js?v=11');
+    const { crearStoreLocal } = await import('./store-local.js?v=12');
     store = crearStoreLocal(ahora);
   } else {
-    const { crearStoreFirebase } = await import('./store-firebase.js?v=11');
+    const { crearStoreFirebase } = await import('./store-firebase.js?v=12');
     store = await crearStoreFirebase(firebaseConfig);
   }
   const alFallar = (e) => { S.error = explicar(e); render(); };

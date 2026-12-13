@@ -3,6 +3,7 @@
 // tipo: 'pdf' | 'imagen' | 'audio' | 'video' | 'link'
 // Una carpeta con `playlist` (el id que va después de "list=" en el link de YouTube) no lleva
 // archivos: al tocarla se abre el reproductor de esa playlist. `icono`: 'musica' o sin poner (carpeta).
+// Opcionales en una obra: `reparto` (lista de [personaje, quién lo hace]) y `nota` (texto corto).
 
 export const CARPETAS = [
   {
@@ -57,11 +58,24 @@ export const CARPETAS = [
       { nombre: 'Video Puerta · ensayo 2026', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=NSM_WO2PK3M', detalle: 'YouTube · ensayo del 4/12/2025' },
     ],
   },
+  {
+    id: 'everything',
+    nombre: 'EVERYTHING - Obra de Teatro',
+    archivos: [
+      { nombre: 'Video Everything (Lifehouse)', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=uFRYdGihOl4', detalle: 'YouTube · 5:53 min' },
+    ],
+    // Se muestra debajo de los archivos: [personaje, quién lo hace].
+    reparto: [
+      ['Chica', 'Ele'], ['Jesús', 'Fede'], ['Diablo', 'Maxi'], ['Dinero', 'Denis'],
+      ['Fiesta', 'Julian'], ['Moda', 'Cami Park'], ['Suicidio', 'Lucio'],
+    ],
+    nota: 'Ver la vestimenta de cada uno y prepararla.',
+  },
 ];
 
 // Obras y actividades del viaje: sirven de filtro en la sección "Props".
 export const USOS = [
-  'Silla', 'Carga pesada', 'Puerta', 'Cadena de pecado', 'Dios es amor',
+  'Silla', 'Carga pesada', 'Puerta', 'Cadena de pecado', 'Everything', 'Dios es amor',
   'Alabanza y danza', 'Globos y pintura de caras', 'Juegos', 'Niños', 'Libro de colores', 'Cuatro Leyes',
   'Sonido', 'Electricidad', 'Botiquín', 'General',
 ];
