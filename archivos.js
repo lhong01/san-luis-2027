@@ -20,6 +20,21 @@ export const CARPETAS = [
     archivos: [],
   },
   {
+    id: 'su-amor-no-se-cansa',
+    nombre: 'SU AMOR NO SE CANSA',
+    archivos: [
+      { nombre: 'Su amor no se cansa · demo 1', tipo: 'audio', ruta: 'archivos/su-amor-no-se-cansa/su-amor-no-se-cansa-demo-1.mp3', detalle: '4:28 min · 11 MB' },
+      { nombre: 'Su amor no se cansa · demo 1 sin voz', tipo: 'audio', ruta: 'archivos/su-amor-no-se-cansa/su-amor-no-se-cansa-demo-1-sin-voz.mp3', detalle: '4:28 min · 11 MB' },
+    ],
+  },
+  {
+    id: 'ese-amor-de-dios',
+    nombre: 'ESE AMOR DE DIOS',
+    archivos: [
+      { nombre: 'Partitura · Ese amor de Dios', tipo: 'pdf', ruta: 'archivos/ese-amor-de-dios/ese-amor-de-dios.pdf', detalle: '3 páginas, con letra' },
+    ],
+  },
+  {
     id: 'silla',
     nombre: 'SILLA - Obra de Teatro',
     archivos: [
