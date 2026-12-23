@@ -551,6 +551,10 @@ h1, h2 { line-height: 1.2; }
 .reparto dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 10px 0 0; }
 .reparto dt { color: var(--muted); }
 .reparto dd { margin: 0; font-weight: 700; }
+.textos ol { margin: 12px 0 0; padding-left: 1.6em; display: grid; gap: 14px; }
+.textos li::marker { color: var(--muted); font-size: .85rem; }
+.textos li p { margin: 0; font-weight: 600; }
+.textos li p[lang="ko"] { font-weight: 400; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 
 body.con-visor { overflow: hidden; }
 .visor { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; background: var(--bg); }

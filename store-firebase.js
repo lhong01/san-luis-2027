@@ -8,8 +8,8 @@
 //
 // La hora de llegada la pone el servidor (serverTimestamp), no el reloj del celular.
 
-import { CONFIG_DEFAULT } from './logic.js?v=16';
-import { crearMuralFirebase } from './mural-firebase.js?v=16';
+import { CONFIG_DEFAULT } from './logic.js?v=17';
+import { crearMuralFirebase } from './mural-firebase.js?v=17';
 
 const V = '10.14.1';
 const URL = (m) => `https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`;

@@ -3,7 +3,8 @@
 // tipo: 'pdf' | 'imagen' | 'audio' | 'video' | 'link'
 // Una carpeta con `playlist` (el id que va después de "list=" en el link de YouTube) no lleva
 // archivos: al tocarla se abre el reproductor de esa playlist. `icono`: 'musica' o sin poner (carpeta).
-// Opcionales en una obra: `reparto` (lista de [personaje, quién lo hace]) y `nota` (texto corto).
+// Opcionales en una obra: `reparto` (lista de [personaje, quién lo hace]), `nota` (texto corto)
+// y `textos` ({ titulo, detalle, lineas: lista de [coreano, español] }).
 
 export const CARPETAS = [
   {
@@ -72,6 +73,22 @@ export const CARPETAS = [
       ['Fiesta', 'Julian'], ['Moda', 'Cami Park'], ['Suicidio', 'Lucio'],
     ],
     nota: 'La idea: arrancar como el video de Lifehouse y terminar como el de TEBAH FREE, desde el min 4:20. Después de Suicidio, es Jesús quien va hacia la persona, no la persona hacia Jesús. Falta ver la vestimenta de cada uno y prepararla.',
+    // Se muestra al final de la carpeta: [coreano, español].
+    textos: {
+      titulo: 'Textos en pantalla',
+      detalle: 'Del video de TEBAH FREE, en orden, con la traducción al español.',
+      lineas: [
+        ['내 사랑하는 딸아, 그동안 얼마나 괴로웠니 또 얼마나 외로웠니?', 'Mi hija amada, ¡cuánto sufriste todo este tiempo, y qué sola te sentiste!'],
+        ['네가 나를 위해 울지 말고 너와 너희 자녀를 위해 울었으면 좋겠구나.', 'No llores por mí; quisiera que llores por vos y por tus hijos.'],
+        ['나는 찢겨지기 위해 왔으니 괜찮단다', 'Yo vine para ser desgarrado; está bien.'],
+        ['너에게 섬김을 받기 위해 온 것이 아니라 너를 내 사랑으로 감싸 안기 위해 왔고,', 'No vine para que me sirvas, sino para envolverte en mi amor,'],
+        ['절망과 고통으로 죽어가는 너를 살려내기 위해 왔단다.', 'y para salvarte a vos, que te estabas muriendo de desesperación y dolor.'],
+        ['그러나 담대하렴.', 'Pero tené valor.'],
+        ['나는 태초부터 지금까지 너를 사랑하는 일을 한번도 포기한 적 없었던 너의 하나님이고,', 'Yo soy tu Dios, que desde el principio hasta hoy nunca dejó de amarte,'],
+        ['너를 향한 내 영원한 사랑의 열정으로', 'y con la pasión de mi amor eterno por vos'],
+        ['마침내 세상을 이겼다.', 'finalmente vencí al mundo.'],
+      ],
+    },
   },
 ];
 

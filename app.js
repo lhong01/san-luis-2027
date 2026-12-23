@@ -1,9 +1,9 @@
-import { firebaseConfig } from './config.js?v=16';
-import * as L from './logic.js?v=16';
-import { CARPETAS, USOS } from './archivos.js?v=16';
-import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=16';
-import { leerPasaje, urlBusqueda } from './biblia.js?v=16';
-import { iniciarMural, vistaMural, cardAjustesMural, accionesMural, alEscribirMural } from './mural.js?v=16';
+import { firebaseConfig } from './config.js?v=17';
+import * as L from './logic.js?v=17';
+import { CARPETAS, USOS } from './archivos.js?v=17';
+import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=17';
+import { leerPasaje, urlBusqueda } from './biblia.js?v=17';
+import { iniciarMural, vistaMural, cardAjustesMural, accionesMural, alEscribirMural } from './mural.js?v=17';
 
 const $app = document.getElementById('app');
 const $aviso = document.getElementById('aviso');
@@ -446,7 +446,10 @@ function vistaArchivos() {
     }).join('') || '<li class="vacio">Todavía no hay archivos en esta carpeta.</li>'}</ul>
     ${carpeta.reparto?.length ? `<section class="card reparto"><h2>Reparto</h2>
       <dl>${carpeta.reparto.map(([personaje, quien]) => `<dt>${esc(personaje)}</dt><dd>${esc(quien)}</dd>`).join('')}</dl>
-      ${carpeta.nota ? `<p class="nota">${esc(carpeta.nota)}</p>` : ''}</section>` : ''}`;
+      ${carpeta.nota ? `<p class="nota">${esc(carpeta.nota)}</p>` : ''}</section>` : ''}
+    ${carpeta.textos ? `<section class="card textos"><h2>${esc(carpeta.textos.titulo)}</h2>
+      ${carpeta.textos.detalle ? `<p class="nota">${esc(carpeta.textos.detalle)}</p>` : ''}
+      <ol>${carpeta.textos.lineas.map(([ko, es]) => `<li><p lang="ko">${esc(ko)}</p><p>${esc(es)}</p></li>`).join('')}</ol></section>` : ''}`;
 }
 
 // ---------- Vista: Props ----------
@@ -763,10 +766,10 @@ setTimeout(() => {
 
 try {
   if (modoPrueba) {
-    const { crearStoreLocal } = await import('./store-local.js?v=16');
+    const { crearStoreLocal } = await import('./store-local.js?v=17');
     store = crearStoreLocal(ahora);
   } else {
-    const { crearStoreFirebase } = await import('./store-firebase.js?v=16');
+    const { crearStoreFirebase } = await import('./store-firebase.js?v=17');
     store = await crearStoreFirebase(firebaseConfig);
   }
   const alFallar = (e) => { S.error = explicar(e); render(); };
