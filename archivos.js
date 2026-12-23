@@ -62,14 +62,15 @@ export const CARPETAS = [
     id: 'everything',
     nombre: 'EVERYTHING - Obra de Teatro',
     archivos: [
-      { nombre: 'Video Everything (Lifehouse)', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=uFRYdGihOl4', detalle: 'YouTube · 5:53 min' },
+      { nombre: 'Video Everything (Lifehouse)', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=uFRYdGihOl4', detalle: 'YouTube · 5:53 min · el comienzo' },
+      { nombre: 'Video Everything (TEBAH FREE)', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=hhfY-lkuTfU&t=260s', detalle: 'YouTube · 7:39 min · el final, desde el min 4:20' },
     ],
     // Se muestra debajo de los archivos: [personaje, quién lo hace].
     reparto: [
       ['Chica', 'Ele'], ['Jesús', 'Fede Lee'], ['Diablo', 'Maxi'], ['Dinero', 'Denis'],
       ['Fiesta', 'Julian'], ['Moda', 'Cami Park'], ['Suicidio', 'Lucio'],
     ],
-    nota: 'Ver la vestimenta de cada uno y prepararla.',
+    nota: 'La idea: arrancar como el video de Lifehouse y terminar como el de TEBAH FREE, desde el min 4:20. Después de Suicidio, es Jesús quien va hacia la persona, no la persona hacia Jesús. Falta ver la vestimenta de cada uno y prepararla.',
   },
 ];
 
