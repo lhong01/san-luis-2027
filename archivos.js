@@ -64,6 +64,7 @@ export const CARPETAS = [
     archivos: [
       { nombre: 'Video Everything (Lifehouse)', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=uFRYdGihOl4', detalle: 'YouTube · 5:53 min · el comienzo' },
       { nombre: 'Video Everything (TEBAH FREE)', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=hhfY-lkuTfU&t=260s', detalle: 'YouTube · 7:39 min · el final, desde el min 4:20' },
+      { nombre: 'Audio Everything', tipo: 'audio', ruta: 'archivos/everything/everything.mp3', detalle: '6:08 min · 9 MB' },
     ],
     // Se muestra debajo de los archivos: [personaje, quién lo hace].
     reparto: [
