@@ -63,8 +63,10 @@ export const CARPETAS = [
     id: 'everything',
     nombre: 'EVERYTHING - Obra de Teatro',
     archivos: [
-      { nombre: 'Video Everything (Lifehouse)', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=uFRYdGihOl4', detalle: 'YouTube · 5:53 min · el comienzo' },
-      { nombre: 'Video Everything (TEBAH FREE)', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=hhfY-lkuTfU&t=260s', detalle: 'YouTube · 7:39 min · el final, desde el min 4:20' },
+      { nombre: 'Video editado · las 3 partes juntas', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=0ehF39lMHzM', detalle: 'YouTube · 5:35 min · esta es la versión que hacemos' },
+      { nombre: '1° Intro · Lifehouse', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=uFRYdGihOl4', detalle: 'YouTube · original, 5:53 min · en el editado, de 0:00 a 1:33' },
+      { nombre: '2° Medio · The Remnant Church', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=IpxrQl9xidA', detalle: 'YouTube · original, 5:45 min · en el editado, de 1:33 a 3:59' },
+      { nombre: '3° Final · TEBAH FREE', tipo: 'link', ruta: 'https://www.youtube.com/watch?v=hhfY-lkuTfU&t=260s', detalle: 'YouTube · original, 7:39 min, abre en 4:20 · en el editado, de 3:59 al final' },
       { nombre: 'Audio Everything', tipo: 'audio', ruta: 'archivos/everything/everything.mp3', detalle: '6:08 min · 9 MB' },
     ],
     // Se muestra debajo de los archivos: [personaje, quién lo hace].
@@ -72,11 +74,11 @@ export const CARPETAS = [
       ['Chica', 'Ele'], ['Jesús', 'Fede Lee'], ['Diablo', 'Maxi'], ['Dinero', 'Denis'],
       ['Fiesta', 'Julian'], ['Moda', 'Cami Park'], ['Suicidio', 'Lucio'],
     ],
-    nota: 'La idea: arrancar como el video de Lifehouse y terminar como el de TEBAH FREE, desde el min 4:20. Después de Suicidio, es Jesús quien va hacia la persona, no la persona hacia Jesús. Falta ver la vestimenta de cada uno y prepararla.',
+    nota: 'La obra junta 3 versiones: intro de Lifehouse, medio de The Remnant Church y final de TEBAH FREE. Después de Suicidio, es Jesús quien va hacia la persona, no la persona hacia Jesús. Falta ver la vestimenta de cada uno y prepararla.',
     // Se muestra al final de la carpeta: [coreano, español].
     textos: {
       titulo: 'Textos en pantalla',
-      detalle: 'Del video de TEBAH FREE, en orden, con la traducción al español.',
+      detalle: 'A modificar: estos son los del video de TEBAH FREE, como referencia. Los nuestros están pendientes del Pastor Park Jae Koo.',
       lineas: [
         ['내 사랑하는 딸아, 그동안 얼마나 괴로웠니 또 얼마나 외로웠니?', 'Mi hija amada, ¡cuánto sufriste todo este tiempo, y qué sola te sentiste!'],
         ['네가 나를 위해 울지 말고 너와 너희 자녀를 위해 울었으면 좋겠구나.', 'No llores por mí; quisiera que llores por vos y por tus hijos.'],
