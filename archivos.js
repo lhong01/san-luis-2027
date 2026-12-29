@@ -34,6 +34,8 @@ export const CARPETAS = [
     nombre: 'ESE AMOR DE DIOS',
     archivos: [
       { nombre: 'Partitura · Ese amor de Dios', tipo: 'pdf', ruta: 'archivos/ese-amor-de-dios/ese-amor-de-dios.pdf', detalle: '3 páginas, con letra' },
+      { nombre: 'Ese amor de Dios', tipo: 'audio', ruta: 'archivos/ese-amor-de-dios/ese-amor-de-dios.mp3', detalle: 'Para practicar · 3:38 min · 5 MB' },
+      { nombre: 'Ese amor de Dios · Cholmin', tipo: 'audio', ruta: 'archivos/ese-amor-de-dios/ese-amor-de-dios-cholmin.mp3', detalle: 'Para practicar · 3:41 min · 5 MB' },
     ],
   },
   {

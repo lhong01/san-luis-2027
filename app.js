@@ -1,9 +1,9 @@
-import { firebaseConfig } from './config.js?v=18';
-import * as L from './logic.js?v=18';
-import { CARPETAS, USOS } from './archivos.js?v=18';
-import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=18';
-import { leerPasaje, urlBusqueda } from './biblia.js?v=18';
-import { iniciarMural, vistaMural, cardAjustesMural, accionesMural, alEscribirMural } from './mural.js?v=18';
+import { firebaseConfig } from './config.js?v=19';
+import * as L from './logic.js?v=19';
+import { CARPETAS, USOS } from './archivos.js?v=19';
+import { abrirVisor, abrirLectura, abrirPlaylist } from './visor.js?v=19';
+import { leerPasaje, urlBusqueda } from './biblia.js?v=19';
+import { iniciarMural, vistaMural, cardAjustesMural, accionesMural, alEscribirMural } from './mural.js?v=19';
 
 const $app = document.getElementById('app');
 const $aviso = document.getElementById('aviso');
@@ -766,10 +766,10 @@ setTimeout(() => {
 
 try {
   if (modoPrueba) {
-    const { crearStoreLocal } = await import('./store-local.js?v=18');
+    const { crearStoreLocal } = await import('./store-local.js?v=19');
     store = crearStoreLocal(ahora);
   } else {
-    const { crearStoreFirebase } = await import('./store-firebase.js?v=18');
+    const { crearStoreFirebase } = await import('./store-firebase.js?v=19');
     store = await crearStoreFirebase(firebaseConfig);
   }
   const alFallar = (e) => { S.error = explicar(e); render(); };
