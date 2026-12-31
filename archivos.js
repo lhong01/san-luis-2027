@@ -34,9 +34,11 @@ export const CARPETAS = [
     nombre: 'ESE AMOR DE DIOS',
     archivos: [
       { nombre: 'Partitura · Ese amor de Dios', tipo: 'pdf', ruta: 'archivos/ese-amor-de-dios/ese-amor-de-dios.pdf', detalle: '3 páginas, con letra' },
+      { nombre: 'Lección de canto · 2ª frase', tipo: 'video', ruta: 'archivos/ese-amor-de-dios/leccion-segunda-frase.mp4', detalle: 'Para no confundirla con la 1ª · 5:07 min · 10 MB' },
       { nombre: 'Ese amor de Dios', tipo: 'audio', ruta: 'archivos/ese-amor-de-dios/ese-amor-de-dios.mp3', detalle: 'Para practicar · 3:38 min · 5 MB' },
-      { nombre: 'Ese amor de Dios · Cholmin', tipo: 'audio', ruta: 'archivos/ese-amor-de-dios/ese-amor-de-dios-cholmin.mp3', detalle: 'Para practicar · 3:41 min · 5 MB' },
+      { nombre: 'Ese amor de Dios · Cholmin', tipo: 'audio', ruta: 'archivos/ese-amor-de-dios/ese-amor-de-dios-cholmin.mp3', detalle: 'Ojo con la 2ª frase: ver la nota de abajo · 3:41 min · 5 MB' },
     ],
+    nota: 'Cómo la cantamos nosotros: en la 2ª frase (“Ese amor de Dios, siempre perdona”), “-mor” es La, como en la partitura y en la lección. En la grabación de Cholmin esa nota es La♯, medio tono más arriba: en esa parte, seguí la lección.',
   },
   {
     id: 'silla',
