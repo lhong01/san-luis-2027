@@ -94,6 +94,13 @@ export const CARPETAS = [
       ],
     },
   },
+  {
+    id: 'libro-de-color',
+    nombre: 'LIBRO DE COLOR',
+    archivos: [
+      { nombre: 'Manual del Libro sin palabras', tipo: 'pdf', ruta: 'archivos/libro-de-color/manual-libro-sin-palabras.pdf', detalle: '7 páginas · qué explicar en cada color' },
+    ],
+  },
 ];
 
 // Obras y actividades del viaje: sirven de filtro en la sección "Props".
